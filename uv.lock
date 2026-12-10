@@ -97,6 +97,12 @@ wheels = [
 ]
 
 [[package]]
+name = "hfst-optimized-lookup"
+version = "0.0.14"
+source = { registry = "https://pypi.org/simple" }
+sdist = { url = "https://files.pythonhosted.org/packages/aa/82/31723c3ecacda41c921edbca1e6e6aba643d83937069bb58ca10f421a040/hfst_optimized_lookup-0.0.14.tar.gz", hash = "sha256:667b150ddcc991aee3eb74f0d908c19af3cd65aae3f67cbb3b8a60e7eb1d10c3", size = 91833, upload-time = "2025-06-17T23:39:35.253Z" }
+
+[[package]]
 name = "iniconfig"
 version = "2.3.1"
 source = { registry = "https://pypi.org/simple" }
@@ -109,9 +115,9 @@ wheels = [
 name = "internetbook-analysis"
 source = { editable = "." }
 dependencies = [
+    { name = "hfst-optimized-lookup" },
     { name = "islenska" },
     { name = "islenska-data" },
-    { name = "pyhfst" },
     { name = "snowballstemmer" },
 ]
 
@@ -122,9 +128,9 @@ dev = [
 
 [package.metadata]
 requires-dist = [
+    { name = "hfst-optimized-lookup", specifier = "==0.0.14" },
     { name = "islenska", specifier = "==2.1.0" },
     { name = "islenska-data", specifier = "==5.0.0" },
-    { name = "pyhfst", specifier = "==1.4.1" },
     { name = "pytest", marker = "extra == 'dev'", specifier = ">=8.0.0,<10.0.0" },
     { name = "snowballstemmer", specifier = "==3.1.1" },
 ]
@@ -206,12 +212,6 @@ sdist = { url = "https://files.pythonhosted.org/packages/49/2e/ced460408999b33da
 wheels = [
     { url = "https://files.pythonhosted.org/packages/71/46/17f022dd3e953bf20a04a028a21ec746d942f8d2af30fa0f124fa0e6a684/pygments-2.21.0-py3-none-any.whl", hash = "sha256:2363c69b61c4a97c838da3b130dcd6468f4848992b21a82f2a63ec34377137d9", size = 1250147, upload-time = "2026-08-17T08:02:44.912Z" },
 ]
-
-[[package]]
-name = "pyhfst"
-version = "1.4.1"
-source = { registry = "https://pypi.org/simple" }
-sdist = { url = "https://files.pythonhosted.org/packages/2c/88/2c404613b42a31527b2bda4297e7fc59d6d733897be780ef226b55a62fda/pyhfst-1.4.1.tar.gz", hash = "sha256:35158687b4b02c2ea9482882a72affa8a1f8077bdd9897be0e6e91ac30e1bbc0", size = 853140, upload-time = "2026-10-22T19:05:12.869Z" }
 
 [[package]]
 name = "pytest"

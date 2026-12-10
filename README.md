@@ -48,7 +48,7 @@ The package version is separate. Releases that don't change output (documentatio
 
 ## GiellaLT analysers and their licence
 
-`src/internetbook_analysis/morphology/` holds GiellaLT's Greenlandic ([lang-kal](https://github.com/giellalt/lang-kal)) and Faroese ([lang-fao](https://github.com/giellalt/lang-fao)) analysers, bundled unmodified. It is licensed under the GNU GPL, version 3 or later, not under this package's MIT licence; see `NOTICE` and `morphology/README.md`, which also records the build it came from. It is read with [pyhfst](https://github.com/Rootroo-ltd/pyhfst), pinned exactly like snowballstemmer.
+`src/internetbook_analysis/morphology/` holds GiellaLT's Greenlandic ([lang-kal](https://github.com/giellalt/lang-kal)) and Faroese ([lang-fao](https://github.com/giellalt/lang-fao)) analysers, converted to the unweighted lookup format but otherwise unmodified. They are licensed under the GNU GPL, version 3 or later, not under this package's MIT licence; see `NOTICE` and `morphology/README.md`, which also records the builds they came from. They are read with [hfst-optimized-lookup](https://github.com/UAlbertaALTLab/hfst-optimized-lookup), HFST's C++ lookup, pinned exactly like snowballstemmer. It is published as source only, so installing this package needs a C++ compiler.
 
 ## Stopwords
 

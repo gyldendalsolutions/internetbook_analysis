@@ -10,8 +10,9 @@ GiellaLT morphological analysers
 (src/internetbook_analysis/morphology/*-analyser-gt-desc.hfstol)
   GiellaLT's Greenlandic (https://github.com/giellalt/lang-kal) and Faroese
   (https://github.com/giellalt/lang-fao) analysers, copyright 2005 The
-  University of Tromsø, distributed unmodified under the GNU General Public
-  License, version 3 or later. Full text:
+  University of Tromsø, distributed under the GNU General Public
+  License, version 3 or later, converted to the unweighted lookup format
+  (weights dropped, analyses unchanged). Full text:
   src/internetbook_analysis/morphology/COPYING.giellalt. Provenance:
   src/internetbook_analysis/morphology/README.md.
 
