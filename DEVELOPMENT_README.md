@@ -1,7 +1,11 @@
 # Development
 
-    uv venv --python 3.12 .venv
-    uv pip install --python .venv/bin/python -e '.[dev]'
+    uv venv --seed --python 3.12 .venv
+    .venv/bin/python -m pip install -e '.[dev]'
+
+pip, not `uv pip`: hfst-optimized-lookup is source only, and its build runs
+Cython (which cannot build it) unless the sdist's file times are kept, which
+uv does not do. A C++ compiler is needed.
     .venv/bin/python -m pytest
 
 ## Changing analysis output
@@ -35,10 +39,11 @@ known words split without one.
 
 `morphology/kal-analyser-gt-desc.hfstol` (Greenlandic) and `morphology/fao-analyser-gt-desc.hfstol` (Faroese) come from GiellaLT's nightly Debian packages `giella-kal` and `giella-fao` (Apertium repository, `pool/main/g/`); `morphology/README.md` records the builds and their SHA-256. To update one:
 
-1. Download the `giella-<code>_*.deb`, unpack it (`ar x`, then `tar xf data.tar.xz`), and copy `usr/share/giella/<code>/analyser-gt-desc.hfstol` over the bundled file.
-2. Record the package version and SHA-256 in `morphology/README.md`.
-3. Bump the language's version (`KAL_ANALYSER_VERSION` in `greenlandic.py`, `FAO_ANALYSER_VERSION` in `faroese.py`), then regenerate the golden files and review that language's file in `tests/golden/`.
-4. Release; the indexer then re-indexes that language's content only.
+1. Download the `giella-<code>_*.deb` and unpack it (`ar x`, then `tar xf data.tar.xz`).
+2. Convert `usr/share/giella/<code>/analyser-gt-desc.hfstol` to the unweighted format over the bundled file with `scripts/convert_analyser.py` (its docstring says how to get HFST).
+3. Record the package version and both SHA-256s (as packaged, as bundled) in `morphology/README.md`.
+4. Bump the language's version (`KAL_ANALYSER_VERSION` in `greenlandic.py`, `FAO_ANALYSER_VERSION` in `faroese.py`), then regenerate the golden files and review that language's file in `tests/golden/`.
+5. Release; the indexer then re-indexes that language's content only.
 
 ## Greenlandic dictionary roots
 
